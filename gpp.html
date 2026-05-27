@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f8f8;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+        .result {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gold Price Prediction</h2>
+    <form id="predictionForm">
+        <label>SPX:</label>
+        <input type="number" id="spx" required>
+
+        <label>GLD:</label>
+        <input type="number" id="gld" required>
+
+        <label>USO:</label>
+        <input type="number" id="uso" required>
+
+        <label>SLV:</label>
+        <input type="number" id="slv" required>
+
+        <label>EUR/USD:</label>
+        <input type="number" id="eurusd" required>
+
+        <label>Current Gold Price:</label>
+        <input type="number" id="currentGoldPrice" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    document.getElementById("predictionForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Get input values
+        let spx = parseFloat(document.getElementById("spx").value) || 0;
+        let gld = parseFloat(document.getElementById("gld").value) || 0;
+        let uso = parseFloat(document.getElementById("uso").value) || 0;
+        let slv = parseFloat(document.getElementById("slv").value) || 0;
+        let eurusd = parseFloat(document.getElementById("eurusd").value) || 0;
+        let currentGoldPrice = parseFloat(document.getElementById("currentGoldPrice").value) || 0;
+
+        // Calculate predicted gold price
+        let predictedPrice = (spx * 0.1 + gld * 0.5 + uso * 0.2 + slv * 0.1 + eurusd * 0.3).toFixed(2);
+
+        // Calculate average gold price
+        let averageGoldPrice = ((parseFloat(predictedPrice) + currentGoldPrice) / 2).toFixed(2);
+
+        // Display results
+        document.getElementById("result").innerHTML = `
+            Predicted Gold Price: $${predictedPrice} <br>
+            Average Gold Price: $${averageGoldPrice}
+        `;
+    });
+</script>
+<h1>live server hey there</h1>
+</body>
+</html>
